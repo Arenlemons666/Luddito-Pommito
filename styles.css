@@ -1,0 +1,1459 @@
+:root {
+  --sage: #b9d786;
+  --moss: #78a64a;
+  --fern: #5f923d;
+  --cream: #fff5d7;
+  --pale-cream: #f7efc7;
+  --mist: #eef2cf;
+  --coral: #e96f58;
+  --orange: #de875d;
+  --stone: #746f5e;
+  --text: #566543;
+  --shadow: rgba(72, 99, 49, 0.2);
+}
+
+* { box-sizing: border-box; }
+html, body { min-height: 100%; overflow-x: hidden; }
+
+html {
+  background: #f8f8df;
+}
+
+body {
+  min-height: 100dvh;
+  margin: 0;
+  font-family: "Nunito", system-ui, sans-serif;
+  color: var(--text);
+  overflow-x: hidden;
+  position: relative;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(255, 252, 239, 0.98) 0 11%, transparent 33%),
+    radial-gradient(circle at 86% 13%, rgba(255, 214, 190, 0.24) 0 10%, transparent 30%),
+    radial-gradient(circle at 18% 82%, rgba(252, 228, 153, 0.2) 0 12%, transparent 31%),
+    radial-gradient(circle at 82% 84%, rgba(206, 239, 173, 0.3) 0 16%, transparent 37%),
+    radial-gradient(circle at 52% 42%, rgba(255, 255, 255, 0.2) 0 18%, transparent 40%),
+    linear-gradient(155deg, #fff8e3 0%, #f8f8df 24%, #edf5d1 48%, #deefbf 72%, #cae8aa 100%);
+  background-attachment: fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(95, 146, 61, 0.1) 1.4px, transparent 1.6px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.38) 1px, transparent 1px);
+  background-size: 30px 30px, 16px 16px;
+  opacity: 0.46;
+}
+
+.app-shell {
+  min-height: 100dvh;
+  display: grid;
+  place-items: start center;
+  padding: clamp(14px, 2.4vw, 28px) clamp(10px, 1.8vw, 18px) max(22px, env(safe-area-inset-bottom));
+  position: relative;
+  z-index: 2;
+}
+
+.hero-card {
+  width: min(1260px, 100%);
+  text-align: center;
+  padding: clamp(12px, 2.2vw, 24px);
+  border-radius: 40px;
+  background: rgba(255, 250, 237, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 24px 80px rgba(93, 124, 50, 0.14);
+  backdrop-filter: blur(8px);
+}
+
+.tiny-label {
+  margin: 2px 0 0;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: rgba(95, 146, 61, 0.84);
+}
+
+h1 {
+  margin: 4px 0 10px;
+  font-family: "Baloo 2", system-ui, sans-serif;
+  font-size: clamp(2.1rem, 6vw, 4.6rem);
+  line-height: 0.95;
+  color: #5b8f3b;
+  text-shadow: 0 4px 0 rgba(255, 255, 255, 0.58);
+}
+
+
+.workspace {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(420px, 1fr) minmax(260px, 290px);
+  align-items: start;
+  gap: clamp(12px, 1.6vw, 18px);
+}
+
+
+.main-column {
+  display: grid;
+  min-width: 0;
+  justify-items: center;
+  align-content: start;
+  gap: 12px;
+  position: relative;
+}
+
+.side-panel {
+  display: grid;
+  min-width: 0;
+  width: 100%;
+  gap: 16px;
+  align-self: center;
+}
+
+.notepad-card,
+.tasks-card,
+.tracker-card {
+  min-width: 0;
+  background: rgba(255, 248, 232, 0.72);
+  border: 2px solid rgba(182, 216, 131, 0.62);
+  border-radius: 28px;
+  box-shadow: 0 14px 30px rgba(96, 132, 58, 0.12);
+  backdrop-filter: blur(6px);
+  text-align: left;
+}
+
+.notepad-card {
+  padding: 16px 16px 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.notepad-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(238, 155, 121, 0.18), rgba(238, 155, 121, 0) 22%),
+    repeating-linear-gradient(to bottom, transparent 0 33px, rgba(142, 185, 92, 0.12) 33px 35px);
+  pointer-events: none;
+}
+
+.tracker-card {
+  padding: 16px;
+  position: relative;
+}
+
+.notepad-card h2,
+.tasks-card h2,
+.tracker-card h2 {
+  margin: 0 0 10px;
+  font-family: "Baloo 2", system-ui, sans-serif;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: #6a9548;
+}
+
+.notes-input {
+  width: 100%;
+  min-width: 0;
+  min-height: clamp(150px, 20vh, 240px);
+  resize: vertical;
+  border: 0;
+  outline: none;
+  border-radius: 18px;
+  padding: 16px 14px;
+  background: rgba(255, 252, 243, 0.72);
+  color: #5f6e46;
+  font: 700 0.98rem/1.65 "Nunito", system-ui, sans-serif;
+  position: relative;
+  z-index: 1;
+  box-shadow: inset 0 0 0 1px rgba(182, 216, 131, 0.22);
+}
+
+.notes-input::placeholder {
+  color: rgba(95, 110, 70, 0.58);
+}
+
+
+.tasks-card {
+  padding: 16px;
+}
+
+.task-input-row {
+  display: grid;
+  grid-template-columns: 1fr 46px;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.task-input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  border-radius: 16px;
+  padding: 12px 14px;
+  background: rgba(255, 252, 243, 0.82);
+  color: #5f6e46;
+  font: 700 0.95rem/1.2 "Nunito", system-ui, sans-serif;
+  box-shadow: inset 0 0 0 1px rgba(182, 216, 131, 0.22);
+}
+
+.task-input::placeholder {
+  color: rgba(95, 110, 70, 0.58);
+}
+
+.task-add-btn,
+.tracker-btn {
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(165deg, rgba(238, 155, 121, 0.96), rgba(222, 135, 93, 0.96));
+  color: #fff9ee;
+  font-family: "Baloo 2", system-ui, sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: inset 0 -4px 0 rgba(195, 102, 76, 0.35), 0 8px 18px rgba(198, 121, 86, 0.18);
+  transition: transform 110ms ease, filter 110ms ease;
+}
+
+.task-add-btn:hover,
+.tracker-btn:hover {
+  filter: brightness(1.03);
+}
+
+.task-add-btn:active,
+.tracker-btn:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+.task-list {
+  display: grid;
+  gap: 10px;
+}
+
+.task-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(255, 252, 243, 0.78);
+  box-shadow: inset 0 0 0 1px rgba(182, 216, 131, 0.18);
+}
+
+.task-check {
+  width: 18px;
+  height: 18px;
+  accent-color: #89b85a;
+  cursor: pointer;
+}
+
+.task-text {
+  font-weight: 700;
+  color: #5f6e46;
+  word-break: break-word;
+}
+
+.task-item.done .task-text {
+  text-decoration: line-through;
+  opacity: 0.62;
+}
+
+.task-delete {
+  border: 0;
+  background: transparent;
+  color: rgba(222, 135, 93, 0.95);
+  font: 800 1.1rem/1 "Baloo 2", system-ui, sans-serif;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.tracker-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+
+.tracker-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tracker-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  flex: 0 0 auto;
+}
+
+.tracker-reset-btn {
+  font-size: 1rem;
+}
+
+
+.tracker-total {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: linear-gradient(165deg, rgba(238, 155, 121, 0.96), rgba(222, 135, 93, 0.96));
+  color: #fff7e8;
+  font-family: "Baloo 2", system-ui, sans-serif;
+  font-size: 1.25rem;
+  box-shadow: inset 0 -4px 0 rgba(202, 108, 80, 0.35), 0 8px 18px rgba(198, 121, 86, 0.18);
+}
+
+.tracker-subtext {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  color: rgba(89, 107, 65, 0.8);
+}
+
+.tracker-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tracker-dot {
+  aspect-ratio: 1;
+  border-radius: 18px 18px 18px 4px;
+  background: rgba(182, 216, 131, 0.28);
+  border: 1px solid rgba(132, 172, 82, 0.22);
+  position: relative;
+  overflow: hidden;
+}
+
+.tracker-dot::after {
+  content: "";
+  position: absolute;
+  inset: 22% 18% 28% 18%;
+  border-radius: 50% 50% 50% 6px;
+  background: rgba(255,255,255,0.28);
+  opacity: 0.45;
+}
+
+.tracker-dot.active {
+  background: linear-gradient(160deg, rgba(238, 155, 121, 0.95), rgba(222, 135, 93, 0.95));
+  border-color: rgba(212, 114, 86, 0.42);
+}
+
+.tracker-dot.extra {
+  background: linear-gradient(160deg, rgba(171, 212, 114, 0.96), rgba(116, 171, 76, 0.96));
+  border-color: rgba(103, 149, 63, 0.4);
+}
+
+.extra-sessions-drawer {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: calc(100% + 10px);
+  z-index: 18;
+}
+
+.extra-sessions-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  padding: 10px 12px;
+  border-radius: 18px;
+  background: rgba(255, 248, 232, 0.94);
+  border: 2px solid rgba(182, 216, 131, 0.62);
+  box-shadow: 0 12px 24px rgba(96, 132, 58, 0.12);
+  color: rgba(89, 107, 65, 0.88);
+  font: 800 0.9rem/1 "Baloo 2", system-ui, sans-serif;
+}
+
+.extra-sessions-summary::-webkit-details-marker {
+  display: none;
+}
+
+.extra-session-count {
+  min-width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: linear-gradient(160deg, rgba(171, 212, 114, 0.96), rgba(116, 171, 76, 0.96));
+  color: #f7ffea;
+  box-shadow: inset 0 -3px 0 rgba(92, 133, 56, 0.28);
+}
+
+.extra-sessions-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 8px);
+  padding: 12px;
+  border-radius: 20px;
+  background: rgba(255, 248, 232, 0.96);
+  border: 2px solid rgba(182, 216, 131, 0.62);
+  box-shadow: 0 14px 30px rgba(96, 132, 58, 0.14);
+}
+
+.extra-tracker-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-height: min(180px, 28vh);
+  overflow-y: auto;
+  align-content: flex-start;
+  padding-right: 2px;
+}
+
+.extra-tracker-grid .tracker-dot {
+  width: calc((100% - 30px) / 4);
+  max-width: 52px;
+}
+
+.pomito-stage {
+  width: min(740px, 100%);
+  margin: 0 auto;
+  position: relative;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 20px 24px rgba(69, 91, 39, 0.2));
+}
+
+.tamagotchi {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+
+.illustration-motion {
+  display: none;
+}
+
+
+.screen-button {
+  z-index: 3;
+  position: absolute;
+  left: 49.35%;
+  top: 50.45%;
+  width: 39.2%;
+  height: 31.8%;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  color: #65724c;
+  text-align: center;
+  outline: none;
+  padding: 0;
+}
+
+.screen-button:focus-visible,
+.tama-btn:focus-visible {
+  outline: 4px solid rgba(246, 214, 103, 0.75);
+  outline-offset: 3px;
+}
+
+.time {
+  display: block;
+  width: 100%;
+  font-family: "Baloo 2", system-ui, sans-serif;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  font-size: clamp(1.9rem, 6.6vw, 4.45rem);
+  line-height: 0.9;
+  color: #5d6949;
+  text-shadow: 0 3px 0 rgba(255, 255, 255, 0.5);
+  transition: transform 180ms ease, filter 180ms ease, opacity 180ms ease;
+  text-align: center;
+}
+
+.time.tick-pop {
+  transform: translateY(-2px) scale(1.03);
+  filter: brightness(1.06);
+}
+
+.session-label {
+  margin-top: 0.28rem;
+  font-family: "Nunito", system-ui, sans-serif;
+  font-size: clamp(0.66rem, 1.45vw, 0.94rem);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(95, 146, 61, 0.82);
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.36);
+}
+
+
+.tama-btn {
+  z-index: 3;
+  position: absolute;
+  width: 9.1%;
+  aspect-ratio: 1;
+  top: 85.5%;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: transform 110ms ease, filter 110ms ease;
+  color: rgba(255, 247, 216, 0.96);
+  font-family: "Baloo 2", system-ui, sans-serif;
+  font-size: clamp(0.5rem, 1.45vw, 0.88rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 1px rgba(129, 72, 45, 0.45);
+  line-height: 1;
+  padding: 0;
+}
+
+.tama-btn span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.tama-btn:hover { filter: brightness(1.06); }
+.tama-btn:active { transform: translate(-50%, -50%) scale(0.92); }
+
+.minute-btn { left: 35.6%; }
+.hour-btn { left: 49.95%; }
+.play-btn { left: 64.2%; }
+.minute-btn span { transform: translate(-55%, -68%); }
+.hour-btn span { transform: translate(-61%, -36%); }
+.play-btn span { transform: translate(-69%, -68%); }
+#playSymbol { font-size: clamp(0.44rem, 1.35vw, 0.78rem); }
+
+.bottom-note {
+  margin-top: -4px;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  position: relative;
+  z-index: 8;
+}
+
+.controls-drawer {
+  width: fit-content;
+  max-width: 100%;
+  position: relative;
+}
+
+.controls-summary {
+  list-style: none;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 12px 18px;
+  width: fit-content;
+  max-width: 100%;
+  background: rgba(255, 248, 232, 0.78);
+  border: 2px solid rgba(182, 216, 131, 0.62);
+  box-shadow: 0 12px 26px rgba(96, 132, 58, 0.12);
+  font-family: "Baloo 2", system-ui, sans-serif;
+  font-size: 1.08rem;
+  color: #6a9548;
+  white-space: nowrap;
+}
+
+.controls-summary::-webkit-details-marker {
+  display: none;
+}
+
+.controls-panel {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 10px);
+  transform: translateX(-50%);
+  width: min(460px, calc(100vw - 24px));
+  max-height: min(58dvh, 520px);
+  overflow: auto;
+  padding: 16px 18px;
+  border-radius: 24px;
+  background: rgba(255, 248, 232, 0.94);
+  border: 2px solid rgba(182, 216, 131, 0.62);
+  box-shadow: 0 14px 30px rgba(96, 132, 58, 0.14);
+  text-align: left;
+  z-index: 40;
+}
+
+.controls-panel h3 {
+  margin: 0 0 8px;
+  font-family: "Baloo 2", system-ui, sans-serif;
+  font-size: 1.18rem;
+  color: #6a9548;
+}
+
+.controls-panel p {
+  margin: 0 0 6px;
+  font-size: 0.96rem;
+  color: rgba(82, 100, 60, 0.9);
+}
+
+.controls-divider {
+  height: 1px;
+  margin: 12px 0;
+  background: rgba(182, 216, 131, 0.45);
+}
+
+.bottom-note .love-note {
+  margin-top: 4px;
+  font-family: "Baloo 2", system-ui, sans-serif;
+  font-size: clamp(1rem, 2.2vw, 1.22rem);
+  color: #5f923d;
+}
+
+.overgrowth {
+  position: fixed;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.34;
+  overflow: hidden;
+}
+
+.overgrowth::before,
+.overgrowth::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.overgrowth-top {
+  top: 0;
+  height: 148px;
+}
+
+.overgrowth-top::before {
+  background:
+    radial-gradient(ellipse at 4% -8%, rgba(151, 201, 105, 0.28) 0 22px, transparent 23px),
+    radial-gradient(ellipse at 13% -10%, rgba(120, 176, 81, 0.24) 0 28px, transparent 29px),
+    radial-gradient(ellipse at 24% -8%, rgba(157, 208, 112, 0.26) 0 24px, transparent 25px),
+    radial-gradient(ellipse at 36% -10%, rgba(120, 176, 81, 0.22) 0 30px, transparent 31px),
+    radial-gradient(ellipse at 50% -8%, rgba(151, 201, 105, 0.24) 0 26px, transparent 27px),
+    radial-gradient(ellipse at 64% -10%, rgba(120, 176, 81, 0.22) 0 29px, transparent 30px),
+    radial-gradient(ellipse at 78% -8%, rgba(157, 208, 112, 0.24) 0 24px, transparent 25px),
+    radial-gradient(ellipse at 90% -10%, rgba(120, 176, 81, 0.24) 0 28px, transparent 29px),
+    radial-gradient(ellipse at 98% -8%, rgba(151, 201, 105, 0.26) 0 22px, transparent 23px);
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,0.95), rgba(0,0,0,0));
+}
+
+.overgrowth-top::after {
+  background:
+    radial-gradient(circle at 10% 16%, rgba(255,255,255,0.22) 0 3px, transparent 4px),
+    radial-gradient(circle at 28% 14%, rgba(255,255,255,0.18) 0 3px, transparent 4px),
+    radial-gradient(circle at 56% 18%, rgba(255,255,255,0.18) 0 3px, transparent 4px),
+    radial-gradient(circle at 82% 15%, rgba(255,255,255,0.2) 0 3px, transparent 4px);
+  opacity: 0.55;
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,0.84), rgba(0,0,0,0));
+}
+
+.overgrowth-bottom {
+  bottom: 0;
+  height: 176px;
+}
+
+.overgrowth-bottom::before {
+  background:
+    radial-gradient(ellipse at 3% 104%, rgba(146, 200, 98, 0.42) 0 48px, transparent 49px),
+    radial-gradient(ellipse at 10% 103%, rgba(120, 176, 81, 0.36) 0 64px, transparent 65px),
+    radial-gradient(ellipse at 20% 104%, rgba(160, 214, 116, 0.36) 0 52px, transparent 53px),
+    radial-gradient(ellipse at 31% 103%, rgba(120, 176, 81, 0.34) 0 68px, transparent 69px),
+    radial-gradient(ellipse at 43% 104%, rgba(152, 205, 107, 0.34) 0 56px, transparent 57px),
+    radial-gradient(ellipse at 56% 103%, rgba(120, 176, 81, 0.34) 0 70px, transparent 71px),
+    radial-gradient(ellipse at 69% 104%, rgba(160, 214, 116, 0.34) 0 54px, transparent 55px),
+    radial-gradient(ellipse at 82% 103%, rgba(120, 176, 81, 0.33) 0 66px, transparent 67px),
+    radial-gradient(ellipse at 93% 104%, rgba(152, 205, 107, 0.36) 0 50px, transparent 51px),
+    radial-gradient(ellipse at 99% 103%, rgba(120, 176, 81, 0.34) 0 42px, transparent 43px);
+  mask-image: linear-gradient(to top, rgba(0,0,0,1), rgba(0,0,0,0));
+}
+
+.overgrowth-bottom::after {
+  background:
+    radial-gradient(circle at 12% 84%, rgba(255,255,255,0.2) 0 3px, transparent 4px),
+    radial-gradient(circle at 26% 88%, rgba(255,255,255,0.16) 0 3px, transparent 4px),
+    radial-gradient(circle at 48% 82%, rgba(255,255,255,0.18) 0 3px, transparent 4px),
+    radial-gradient(circle at 72% 87%, rgba(255,255,255,0.2) 0 3px, transparent 4px),
+    radial-gradient(circle at 90% 84%, rgba(255,255,255,0.18) 0 3px, transparent 4px);
+  opacity: 0.5;
+  mask-image: linear-gradient(to top, rgba(0,0,0,0.84), rgba(0,0,0,0));
+}
+
+
+
+}
+
+
+
+@media (max-width: 1180px) {
+  .workspace {
+    grid-template-columns: minmax(390px, 1fr) minmax(245px, 280px);
+  }
+
+  .pomito-stage {
+    width: min(680px, 100%);
+  }
+
+  .side-panel {
+    gap: 12px;
+  }
+
+  .notepad-card,
+  .tasks-card,
+  .tracker-card {
+    border-radius: 24px;
+  }
+}
+
+@media (max-width: 1080px), (max-height: 760px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .main-column {
+    gap: 8px;
+  }
+
+  .pomito-stage {
+    width: min(680px, 100%);
+  }
+
+  .side-panel {
+    width: min(720px, 100%);
+    margin: 0 auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .notes-input {
+    min-height: 140px;
+  }
+}
+
+@media (max-width: 840px) {
+  .side-panel {
+    grid-template-columns: 1fr;
+    width: min(560px, 100%);
+  }
+}
+
+@media (max-width: 960px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .main-column {
+    gap: 10px;
+  }
+
+  .side-panel {
+    width: min(560px, 100%);
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 720px) {
+  .app-shell { padding: 18px 10px 24px; }
+  .hero-card { border-radius: 28px; }
+  .workspace { gap: 14px; }
+  .pomito-stage { width: min(100%, 620px); transform: none; }
+  .screen-button {
+  z-index: 3;
+    left: 49.4%;
+    top: 50.35%;
+    width: 39.5%;
+    height: 31.2%;
+  }
+  .time { font-size: clamp(1.7rem, 7vw, 3.45rem); }
+  .session-label { font-size: 0.64rem; }
+  .tama-btn {
+  z-index: 3; font-size: clamp(0.42rem, 1.7vw, 0.7rem); }
+  #playSymbol { font-size: clamp(0.4rem, 1.5vw, 0.64rem); }
+  .bottom-note p { font-size: 0.84rem; }
+  .notes-input { min-height: 190px; }
+  .notepad-card,
+  .tasks-card,
+  .tracker-card { border-radius: 22px; }
+  .task-input-row { grid-template-columns: 1fr 42px; gap: 8px; }
+  .tracker-grid { gap: 8px; }
+  .controls-summary { font-size: 0.98rem; padding: 11px 14px; white-space: normal; text-align: center; }
+  .controls-panel { width: min(360px, calc(100vw - 18px)); max-height: min(54dvh, 440px); padding: 14px 15px; }
+  .extra-tracker-grid { gap: 8px; }
+  .extra-tracker-grid .tracker-dot { width: calc((100% - 24px) / 4); }
+  .overgrowth-top { height: 118px; }
+  .overgrowth-bottom { height: 132px; }
+}
+
+@media (max-width: 560px) {
+  .app-shell {
+    padding-left: max(10px, env(safe-area-inset-left));
+    padding-right: max(10px, env(safe-area-inset-right));
+  }
+
+  .hero-card {
+    padding: 12px 10px 18px;
+    border-radius: 24px;
+  }
+
+  .workspace,
+  .side-panel {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .tracker-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .tracker-controls {
+    margin-left: auto;
+  }
+
+  .task-input-row {
+    grid-template-columns: minmax(0, 1fr) 42px;
+  }
+
+  .notes-input {
+    min-height: 170px;
+  }
+
+  .extra-sessions-drawer {
+    left: 10px;
+    right: 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .tracker-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .extra-tracker-grid .tracker-dot {
+    width: calc((100% - 20px) / 3);
+  }
+
+  .tracker-heading {
+    gap: 8px;
+  }
+
+  .tracker-controls {
+    gap: 6px;
+  }
+
+  .tracker-btn,
+  .tracker-total {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+
+.top-actions {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  z-index: 80;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+}
+
+.theme-switch,
+.reset-everything-btn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.theme-label {
+  font-family: "Baloo 2", system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #6a9548;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.44);
+}
+
+.reset-everything-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(165deg, rgba(238, 155, 121, 0.96), rgba(222, 135, 93, 0.96));
+  box-shadow: inset 0 -4px 0 rgba(195, 102, 76, 0.35), 0 8px 18px rgba(198, 121, 86, 0.18);
+  transition: transform 110ms ease, filter 110ms ease;
+}
+
+.reset-everything-btn:hover {
+  filter: brightness(1.03);
+}
+
+.reset-everything-btn:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+.theme-switch-track {
+  width: 92px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: rgba(255, 248, 232, 0.82);
+  border: 2px solid rgba(182, 216, 131, 0.72);
+  box-shadow: 0 12px 26px rgba(96, 132, 58, 0.16), inset 0 -4px 0 rgba(203, 225, 151, 0.35);
+  backdrop-filter: blur(7px);
+}
+
+.theme-switch-thumb {
+  position: absolute;
+  left: 5px;
+  width: 36px;
+  height: 32px;
+  border-radius: 999px;
+  background: linear-gradient(160deg, rgba(238, 155, 121, 0.98), rgba(222, 135, 93, 0.98));
+  box-shadow: inset 0 -4px 0 rgba(195, 102, 76, 0.35), 0 7px 14px rgba(122, 111, 77, 0.18);
+  transition: transform 180ms ease;
+}
+
+.theme-switch-text {
+  position: relative;
+  z-index: 1;
+  font-family: "Baloo 2", system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.theme-switch-text-on {
+  color: rgba(255, 248, 232, 0.92);
+}
+
+.theme-switch-text-off {
+  color: #6a9548;
+}
+
+body.dark-mode {
+  color: #d7e8b4;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(205, 232, 167, 0.16) 0 11%, transparent 33%),
+    radial-gradient(circle at 86% 13%, rgba(238, 155, 121, 0.18) 0 10%, transparent 30%),
+    radial-gradient(circle at 18% 82%, rgba(246, 214, 103, 0.11) 0 12%, transparent 31%),
+    radial-gradient(circle at 82% 84%, rgba(158, 213, 120, 0.16) 0 16%, transparent 37%),
+    radial-gradient(circle at 52% 42%, rgba(255, 255, 255, 0.06) 0 18%, transparent 40%),
+    linear-gradient(155deg, #182515 0%, #223819 28%, #304d21 58%, #182814 100%);
+  background-attachment: fixed;
+}
+
+body.dark-mode::before {
+  background-image:
+    radial-gradient(circle, rgba(205, 232, 167, 0.12) 1.4px, transparent 1.6px),
+    radial-gradient(circle, rgba(255, 248, 232, 0.12) 1px, transparent 1px);
+  opacity: 0.38;
+}
+
+body.dark-mode .theme-switch-track {
+  background: rgba(31, 50, 25, 0.86);
+  border-color: rgba(182, 216, 131, 0.48);
+  box-shadow: 0 12px 26px rgba(15, 25, 12, 0.36), inset 0 -4px 0 rgba(103, 149, 63, 0.22);
+}
+
+body.dark-mode .theme-switch-thumb {
+  transform: translateX(46px);
+  background: linear-gradient(160deg, rgba(171, 212, 114, 0.98), rgba(116, 171, 76, 0.98));
+  box-shadow: inset 0 -4px 0 rgba(79, 124, 52, 0.35), 0 7px 14px rgba(12, 20, 10, 0.28);
+}
+
+body.dark-mode .theme-switch-text-on {
+  color: #dff1bd;
+}
+
+body.dark-mode .theme-switch-text-off {
+  color: rgba(255, 248, 232, 0.82);
+}
+
+body.dark-mode .theme-label {
+  color: #b9df84;
+  text-shadow: none;
+}
+
+body.dark-mode .hero-card {
+  background: rgba(22, 35, 18, 0.42);
+  border-color: rgba(205, 232, 167, 0.22);
+  box-shadow: 0 24px 80px rgba(7, 14, 5, 0.34);
+}
+
+body.dark-mode .tiny-label,
+body.dark-mode h1,
+body.dark-mode .notepad-card h2,
+body.dark-mode .tasks-card h2,
+body.dark-mode .tracker-card h2,
+body.dark-mode .controls-summary,
+body.dark-mode .controls-panel h3,
+body.dark-mode .bottom-note .love-note {
+  color: #b9df84;
+  text-shadow: none;
+}
+
+body.dark-mode .notepad-card,
+body.dark-mode .tasks-card,
+body.dark-mode .tracker-card,
+body.dark-mode .controls-summary,
+body.dark-mode .controls-panel,
+body.dark-mode .extra-sessions-summary,
+body.dark-mode .extra-sessions-panel {
+  background: rgba(31, 50, 25, 0.82);
+  border-color: rgba(182, 216, 131, 0.42);
+  box-shadow: 0 14px 30px rgba(7, 14, 5, 0.28);
+}
+
+body.dark-mode .notepad-card::before {
+  background:
+    linear-gradient(to bottom, rgba(238, 155, 121, 0.1), rgba(238, 155, 121, 0) 22%),
+    repeating-linear-gradient(to bottom, transparent 0 33px, rgba(182, 216, 131, 0.08) 33px 35px);
+}
+
+body.dark-mode .notes-input,
+body.dark-mode .task-input,
+body.dark-mode .task-item {
+  background: rgba(20, 32, 17, 0.72);
+  color: #d7e8b4;
+  box-shadow: inset 0 0 0 1px rgba(182, 216, 131, 0.18);
+}
+
+body.dark-mode .notes-input::placeholder,
+body.dark-mode .task-input::placeholder {
+  color: rgba(215, 232, 180, 0.52);
+}
+
+body.dark-mode .task-text,
+body.dark-mode .tracker-subtext,
+body.dark-mode .extra-sessions-summary,
+body.dark-mode .controls-panel p,
+body.dark-mode .extra-tracker-label {
+  color: rgba(215, 232, 180, 0.86);
+}
+
+body.dark-mode .time {
+  color: #23451f;
+  text-shadow: 0 3px 0 rgba(255, 255, 255, 0.2);
+}
+
+body.dark-mode .session-label {
+  color: rgba(43, 82, 36, 0.94);
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.14);
+}
+
+body.dark-mode .tracker-dot {
+  background: rgba(182, 216, 131, 0.16);
+  border-color: rgba(182, 216, 131, 0.2);
+}
+
+body.dark-mode .overgrowth {
+  opacity: 0.24;
+}
+
+
+/* Better phone + tablet positioning for the Darksi Mode switch and frog reset button */
+@media (max-width: 960px) {
+  .top-actions {
+    top: max(10px, env(safe-area-inset-top));
+    right: max(10px, env(safe-area-inset-right));
+    gap: 4px;
+    transform: scale(0.92);
+    transform-origin: top right;
+  }
+}
+
+@media (max-width: 720px) {
+  .top-actions {
+    top: max(8px, env(safe-area-inset-top));
+    right: max(8px, env(safe-area-inset-right));
+    gap: 3px;
+    transform: scale(0.82);
+  }
+
+  .theme-switch-track {
+    width: 82px;
+    height: 36px;
+    padding: 0 10px;
+  }
+
+  .theme-switch-thumb {
+    width: 32px;
+    height: 28px;
+    left: 4px;
+  }
+
+  body.dark-mode .theme-switch-thumb {
+    transform: translateX(42px);
+  }
+
+  .theme-switch-text {
+    font-size: 0.68rem;
+  }
+
+  .theme-label {
+    font-size: 0.7rem;
+    line-height: 1;
+  }
+
+  .reset-everything-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 13px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 430px) {
+  .top-actions {
+    transform: scale(0.72);
+    top: max(6px, env(safe-area-inset-top));
+    right: max(6px, env(safe-area-inset-right));
+  }
+
+  .theme-label {
+    font-size: 0.68rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .top-actions {
+    transform: scale(0.66);
+  }
+}
+
+
+/* Final darksi fixes */
+.theme-switch-text-on {
+  opacity: 0 !important;
+}
+
+.theme-switch-text-off {
+  opacity: 1 !important;
+}
+
+body.dark-mode .theme-switch-text-on {
+  opacity: 1 !important;
+}
+
+body.dark-mode .theme-switch-text-off {
+  opacity: 0 !important;
+}
+
+/* Make the notes download button feel like part of the Pomito design */
+.download-notes-btn {
+  border-radius: 16px !important;
+  padding: 8px 12px !important;
+  background: linear-gradient(165deg, rgba(238, 155, 121, 0.98), rgba(222, 135, 93, 0.98)) !important;
+  color: #fff9ee !important;
+  font-family: "Baloo 2", system-ui, sans-serif !important;
+  font-size: 0.84rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.01em !important;
+  box-shadow: inset 0 -4px 0 rgba(195, 102, 76, 0.35), 0 8px 18px rgba(198, 121, 86, 0.18) !important;
+}
+
+.download-notes-btn:hover {
+  filter: brightness(1.04);
+}
+
+.download-notes-btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* Darksi mode: completed tracker slots turn clearly light green */
+body.dark-mode .tracker-grid .tracker-dot.active {
+  background: linear-gradient(160deg, #d9f7b7 0%, #b8ec85 100%) !important;
+  border-color: rgba(226, 255, 190, 0.78) !important;
+  box-shadow: inset 0 -4px 0 rgba(93, 140, 58, 0.28), 0 6px 14px rgba(207, 243, 162, 0.14) !important;
+}
+
+body.dark-mode .tracker-grid .tracker-dot.active::after {
+  background: rgba(255, 255, 255, 0.42) !important;
+  opacity: 0.72 !important;
+}
+
+body.dark-mode .tracker-grid .tracker-dot:not(.active) {
+  background: rgba(182, 216, 131, 0.12) !important;
+  border-color: rgba(182, 216, 131, 0.18) !important;
+}
+
+body.dark-mode .extra-tracker-grid .tracker-dot.extra {
+  background: linear-gradient(160deg, #c9f59f 0%, #92dc63 100%) !important;
+  border-color: rgba(226, 255, 190, 0.72) !important;
+}
+
+body.dark-mode .download-notes-btn {
+  background: linear-gradient(165deg, rgba(238, 155, 121, 0.98), rgba(222, 135, 93, 0.98)) !important;
+  color: #fff9ee !important;
+}
+
+
+/* Final polish: switch label sides, cute session close, and notes download placement */
+.theme-switch-track {
+  justify-content: space-between !important;
+}
+
+.theme-switch-text-off {
+  order: 1;
+  opacity: 1 !important;
+}
+
+.theme-switch-text-on {
+  order: 2;
+  opacity: 0 !important;
+}
+
+body.dark-mode .theme-switch-text-off {
+  opacity: 0 !important;
+}
+
+body.dark-mode .theme-switch-text-on {
+  opacity: 1 !important;
+}
+
+.download-notes-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: flex-end !important;
+  margin-top: 10px !important;
+  margin-left: auto !important;
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: 999px !important;
+  padding: 7px 15px !important;
+  min-height: 34px !important;
+  width: fit-content !important;
+  background: linear-gradient(165deg, rgba(238, 155, 121, 0.98), rgba(222, 135, 93, 0.98)) !important;
+  color: #fff9ee !important;
+  font-family: "Baloo 2", system-ui, sans-serif !important;
+  font-size: 0.84rem !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  box-shadow: inset 0 -3px 0 rgba(195, 102, 76, 0.34), 0 8px 16px rgba(198, 121, 86, 0.14) !important;
+  cursor: pointer !important;
+}
+
+.download-notes-btn:hover {
+  filter: brightness(1.04);
+}
+
+.download-notes-btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.notepad-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.session-detail-close {
+  width: 28px !important;
+  height: 28px !important;
+  top: 8px !important;
+  right: 9px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(165deg, rgba(238, 155, 121, 0.96), rgba(222, 135, 93, 0.96)) !important;
+  color: #fff9ee !important;
+  font-size: 1rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: inset 0 -3px 0 rgba(195, 102, 76, 0.32), 0 6px 12px rgba(198, 121, 86, 0.14);
+}
+
+.extra-edit-panel {
+  margin-top: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.extra-edit-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.extra-edit-row label {
+  display: grid;
+  gap: 4px;
+  font: 800 0.76rem/1 "Nunito", system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(89, 107, 65, 0.78);
+}
+
+.extra-time-input {
+  width: 100%;
+  border: 0;
+  outline: none;
+  border-radius: 14px;
+  padding: 10px;
+  background: rgba(255, 252, 243, 0.82);
+  color: #5f6e46;
+  font: 800 1rem/1 "Baloo 2", system-ui, sans-serif;
+  box-shadow: inset 0 0 0 1px rgba(182, 216, 131, 0.24);
+}
+
+.save-extra-btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 14px;
+  justify-self: center;
+  background: linear-gradient(165deg, rgba(238, 155, 121, 0.98), rgba(222, 135, 93, 0.98));
+  color: #fff9ee;
+  font-family: "Baloo 2", system-ui, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: inset 0 -3px 0 rgba(195, 102, 76, 0.34), 0 8px 16px rgba(198, 121, 86, 0.14);
+}
+
+body.dark-mode .extra-edit-row label {
+  color: rgba(215, 232, 180, 0.82);
+}
+
+body.dark-mode .extra-time-input {
+  background: rgba(20, 32, 17, 0.72);
+  color: #d7e8b4;
+  box-shadow: inset 0 0 0 1px rgba(182, 216, 131, 0.2);
+}
+
+@media (max-width: 640px) {
+  .download-notes-btn {
+    padding: 7px 13px !important;
+    font-size: 0.8rem !important;
+  }
+
+  .extra-edit-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Extra session editor lives inside the extra sessions dropdown only */
+.extra-sessions-panel {
+  display: grid;
+  gap: 12px;
+}
+
+.extra-edit-panel {
+  position: relative;
+  margin-top: 2px;
+  padding: 14px 14px 12px;
+  border-radius: 18px;
+  background: rgba(255, 252, 243, 0.78);
+  box-shadow: inset 0 0 0 1px rgba(182, 216, 131, 0.2);
+}
+
+.extra-edit-close {
+  top: 8px !important;
+  right: 8px !important;
+}
+
+.extra-edit-panel .session-detail-title,
+.extra-edit-panel .session-detail-sub {
+  text-align: center;
+}
+
+body.dark-mode .extra-edit-panel {
+  background: rgba(20, 32, 17, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(182, 216, 131, 0.18);
+}
+
+
+/* Extra session editor final behavior */
+.extra-edit-close {
+  display: none !important;
+}
+
+.extra-edit-panel {
+  overflow: visible;
+}
+
+
+/* Final session-slot toggle/save fixes */
+.tracker-dot.active,
+.tracker-dot.extra {
+  cursor: pointer !important;
+}
+
+.tracker-dot.active:hover,
+.tracker-dot.extra:hover {
+  filter: brightness(1.04);
+}
+
+
+/* Extra session slots now toggle like normal session slots */
+.extra-tracker-grid .tracker-dot.extra {
+  cursor: pointer !important;
+}
+
+.extra-tracker-grid .tracker-dot.extra:hover {
+  filter: brightness(1.04);
+}
+
+
+/* Extra slots: open/close like normal session slots, save returns to slot view */
+.extra-tracker-grid .tracker-dot.extra {
+  cursor: pointer !important;
+}
+
+.extra-tracker-grid .tracker-dot.extra:hover {
+  filter: brightness(1.05);
+}
+
+
+/* Extra sessions removed */
+.session-plus-btn,
+.extra-sessions-drawer,
+.extra-sessions-summary,
+.extra-sessions-panel,
+.extra-tracker-grid,
+.extra-session-count,
+.extra-edit-panel {
+  display: none !important;
+}

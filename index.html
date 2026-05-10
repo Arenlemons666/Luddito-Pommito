@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>💚Luddi's Pomito🐸</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="top-actions" aria-label="Theme and reset controls">
+      <span class="theme-label">Darksi Mode</span>
+      <button class="theme-switch" id="themeSwitch" type="button" aria-label="Switch dark mode" aria-pressed="false">
+        <span class="theme-switch-track">
+          <span class="theme-switch-thumb"></span>
+          <span class="theme-switch-text theme-switch-text-off">off</span>
+          <span class="theme-switch-text theme-switch-text-on">on</span>
+        </span>
+      </button>
+      <button class="reset-everything-btn" id="resetEverythingBtn" type="button" aria-label="Reset everything">🐸</button>
+    </div>
+
+    <div class="overgrowth overgrowth-top" aria-hidden="true"></div>
+    <div class="overgrowth overgrowth-bottom" aria-hidden="true"></div>
+
+    <main class="app-shell">
+      <section class="hero-card" aria-label="Pomodoro timer">
+        <p class="tiny-label">focus time Mi amor</p>
+        <h1>💚Luddi's Pomito🐸</h1>
+
+        <div class="workspace">
+          <div class="main-column">
+            <div class="pomito-stage">
+              <img class="tamagotchi" src="assets/tamagotchi.png" alt="Green forest tamagotchi illustration" />
+
+              <button class="screen-button" id="timerScreen" type="button" aria-label="Timer display, double click to reset">
+                <span class="time" id="timeDisplay">0:00</span>
+                <span class="session-label" id="sessionLabel">ez pz session</span>
+              </button>
+
+              <button class="tama-btn minute-btn" id="minuteBtn" type="button" aria-label="Add one minute">
+                <span>MIN</span>
+              </button>
+              <button class="tama-btn hour-btn" id="hourBtn" type="button" aria-label="Add one hour">
+                <span>HR</span>
+              </button>
+              <button class="tama-btn play-btn" id="playBtn" type="button" aria-label="Start or pause timer">
+                <span id="playSymbol">START</span>
+              </button>
+            </div>
+
+            <div class="bottom-note" aria-label="Timer instructions and message">
+              <details class="controls-drawer">
+                <summary class="controls-summary">show cutesy controls 💚</summary>
+                <div class="controls-panel">
+                  <h3>Controls 💚</h3>
+                  <p>Left Button - Minutes</p>
+                  <p>Middle Button - Hours</p>
+                  <p>Right Button - Start / Pause</p>
+                  <p>Double tap the timer - Reset timer</p>
+                  <p>Click 🐸 to reset everything</p>
+                  <div class="controls-divider"></div>
+                  <h3>Session Tracker</h3>
+                  <p>Click 💚 button to reset the sessions counter</p>
+                  <p>Tap once to open the session tracked time slot</p>
+                  <p>Tap again to close the slot</p>
+                  <div class="controls-divider"></div>
+                  <p>Note: the pomo doesn't reset when you reload the page.</p>
+                </div>
+              </details>
+              <p class="love-note">I love you💚</p>
+            </div>
+          </div>
+
+          <aside class="side-panel" aria-label="Notes and session tracker">
+            <section class="notepad-card">
+              <h2>little notes 💚</h2>
+              <textarea id="notesInput" class="notes-input" placeholder="write your little notes here..."></textarea>
+              <button id="downloadNotesBtn" class="download-notes-btn" type="button">download</button>
+            </section>
+
+            <section class="tasks-card">
+              <h2>tasks💚</h2>
+              <div class="task-input-row">
+                <input id="taskInput" class="task-input" type="text" placeholder="add a cutesy task.." />
+                <button id="addTaskBtn" class="task-add-btn" type="button" aria-label="Add task">+</button>
+              </div>
+              <div class="task-list" id="taskList" aria-label="Task list"></div>
+            </section>
+
+            <section class="tracker-card">
+              <div class="tracker-heading">
+                <h2>session tracker</h2>
+                <div class="tracker-controls">
+                  <span class="tracker-total" id="sessionCount">0</span>
+                  <button id="resetSessionBtn" class="tracker-btn tracker-reset-btn" type="button" aria-label="Reset sessions counter">💚</button>
+                </div>
+              </div>
+              <p class="tracker-subtext">finished sessions- good job!</p>
+              <div class="tracker-grid" id="trackerGrid" aria-label="Completed session tracker"></div>
+
+              <div class="session-detail-panel" id="sessionDetailPanel" hidden>
+                <p class="session-detail-title">session time</p>
+                <p class="session-detail-time" id="sessionDetailTime">0:00</p>
+                <p class="session-detail-sub" id="sessionDetailSub">completed session</p>
+              </div>
+            </section>
+          </aside>
+        </div>
+
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
